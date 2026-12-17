@@ -16,3 +16,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+        env:
+          # URL ficticia: los tests no se conectan a ninguna BD real
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
