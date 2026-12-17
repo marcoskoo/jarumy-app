@@ -119,13 +119,17 @@ export default function AdminPanel({ onDesignChange }: { onDesignChange: (d: Des
     } catch { setManagedUsers(null) }
   }, [])
 
+  // Carga de datos al abrir el panel (sincronización con el servidor)
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (s.adminOpen && user && tab === 'usuarios') refreshUsers()
   }, [s.adminOpen, user, tab, refreshUsers])
 
+  // localStorage solo existe en el cliente: se lee tras hidratar
   useEffect(() => {
     setHiddenCats(JSON.parse(localStorage.getItem('jarumy_hidden_cats') || '[]'))
   }, [])
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const refresh = useCallback(async () => {
     try {
@@ -213,6 +217,7 @@ export default function AdminPanel({ onDesignChange }: { onDesignChange: (d: Des
     } finally { setTotpBusy(false) }
   }
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (s.adminOpen) refresh() }, [s.adminOpen, refresh])
 
   // ---------- ticker de la cuenta regresiva (1 tick/s) ----------

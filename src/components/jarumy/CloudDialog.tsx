@@ -52,12 +52,6 @@ export function CloudDialog() {
     }
   }, [])
 
-  useEffect(() => {
-    if (open && tab === 'planos') void refresh()
-    if (open && tab === 'compartir' && s.cloud.planId) void refreshShares()
-    if (open && tab === 'versiones' && s.cloud.planId) void refreshVersions()
-  }, [open, tab])
-
   const refreshShares = async () => {
     try {
       const r = await fetch(`/api/plans/${s.cloud.planId}/share`)
@@ -70,6 +64,15 @@ export function CloudDialog() {
       if (r.ok) setVersions((await r.json()).versions || [])
     } catch { /* sin servidor */ }
   }
+
+  // Carga al abrir/cambiar de pestaña: sincroniza con el servidor (efecto externo)
+  /* eslint-disable react-hooks/set-state-in-effect, react-hooks/exhaustive-deps */
+  useEffect(() => {
+    if (open && tab === 'planos') void refresh()
+    if (open && tab === 'compartir' && s.cloud.planId) void refreshShares()
+    if (open && tab === 'versiones' && s.cloud.planId) void refreshVersions()
+  }, [open, tab])
+  /* eslint-enable react-hooks/set-state-in-effect, react-hooks/exhaustive-deps */
 
   if (!open) return null
 
@@ -116,6 +119,8 @@ export function CloudDialog() {
         gridSpacing: typeof data.gridSpacing === 'number' ? data.gridSpacing : useJarumy.getState().gridSpacing,
         undoStack: [], redoStack: [],
       })
+      // Date.now() en un handler async (no durante el render)
+      // eslint-disable-next-line react-hooks/purity
       s.setCloud({ planId: plan.id, planName: plan.name, projectName: plan.projectName, status: 'saved', lastSyncAt: Date.now(), revision: plan.revision ?? 0, dirty: false })
       s.pushConsole({ text: `NUBE: "${plan.name}" abierto — ${(data.elements as unknown[]).length} elementos restaurados`, kind: 'out' })
     } catch (e) {

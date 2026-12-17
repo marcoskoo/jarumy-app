@@ -763,7 +763,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
         ],
       },
       {
-        id: 'fotovoltaico', label: 'Fotovoltaico', icon: 'SolarPower',
+        id: 'fotovoltaico', label: 'Fotovoltaico', icon: 'SunMedium',
         desc: 'Potencial solar de los techos: kWp, kWh/año, ahorro y retorno según latitud (PVsyst)', source: 'PVsyst',
         options: [
           { label: 'Potencial solar…', detail: 'Paneles · kWp · kWh/año · S/ · CO₂ · payback', action: G('showPv') },

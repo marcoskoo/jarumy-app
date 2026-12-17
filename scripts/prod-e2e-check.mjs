@@ -6,7 +6,7 @@ const { chromium } = await import('playwright')
 
 const URL = 'http://127.0.0.1:3100'
 const USER = 'J. Burga'
-const PASS = 'Manual#2026'
+const PASS = process.env.JARUMY_TEST_PASSWORD || (() => { throw new Error('Define JARUMY_TEST_PASSWORD') })()
 
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } })

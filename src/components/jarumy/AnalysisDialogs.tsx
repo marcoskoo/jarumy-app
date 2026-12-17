@@ -254,7 +254,7 @@ export function PvDialog() {
       <DialogContent className="jy-bg2 jy-text border jy-border max-w-lg max-h-[85vh] overflow-y-auto jy-scroll">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-base">
-            <ToolIcon name="SolarPower" className="text-amber-400" size={18} />
+            <ToolIcon name="SunMedium" className="text-amber-400" size={18} />
             Potencial fotovoltaico — lat {s.sun.lat.toFixed(0)}°
           </DialogTitle>
         </DialogHeader>

@@ -1,5 +1,5 @@
 // Captura las 12 pantallas reales de Jarumy para el Manual de Usuario (PDF).
-// Requisitos: dev server en localhost:3000 y cuenta local J. Burga / Manual#2026
+// Requisitos: dev server en localhost:3000 y cuenta local J. Burga; define JARUMY_TEST_PASSWORD
 // (scripts/manual-shot-user.mjs). Salida: download/manual-jarumy/images/*.png
 const { chromium } = await import('playwright')
 const { mkdirSync } = await import('node:fs')
@@ -9,7 +9,7 @@ mkdirSync(OUT, { recursive: true })
 
 const URL = 'http://127.0.0.1:3000'
 const USER = 'J. Burga'
-const PASS = 'Manual#2026'
+const PASS = process.env.JARUMY_TEST_PASSWORD || (() => { throw new Error('Define JARUMY_TEST_PASSWORD') })()
 
 const log = (...a) => console.log('[captura]', ...a)
 const ok = new Set()

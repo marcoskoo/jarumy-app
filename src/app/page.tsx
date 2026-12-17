@@ -179,7 +179,7 @@ export default function JarumyApp() {
     { icon: 'Scale', label: 'Normativa RNE', detail: 'Verificación A.010 · A.130 en el plano', fn: () => s.setDialog('normativa') },
     { icon: 'Calculator', label: 'Metrados S10', detail: 'Presupuesto por partidas → Excel', fn: () => s.setDialog('metrados') },
     { icon: 'Thermometer', label: 'Térmica E.020', detail: 'U de muros/techos + condensación', fn: () => s.setDialog('thermal') },
-    { icon: 'SolarPower', label: 'Fotovoltaico', detail: 'kWp · kWh/año · ahorro · payback', fn: () => s.setDialog('fotovoltaico') },
+    { icon: 'SunMedium', label: 'Fotovoltaico', detail: 'kWp · kWh/año · ahorro · payback', fn: () => s.setDialog('fotovoltaico') },
     { icon: 'Sun', label: 'Heliodón', detail: 'Sol, sombras y trayectorias reales', fn: () => s.runGlobal('toggleSun') },
     { icon: 'Library', label: `Catálogo (${TOTAL_TOOLS})`, detail: 'Herramientas recopiladas de 11 apps', fn: () => s.setDialog('catalog') },
     { icon: 'ClipboardList', label: 'Cuadro BIM', detail: 'Espacios, áreas y acabados + exportar a Excel', fn: () => s.setDialog('schedule') },
@@ -277,7 +277,7 @@ export default function JarumyApp() {
           <button
             onClick={() => s.setAdminOpen(true)}
             className="flex items-center gap-1.5 rounded-lg jy-bg-primary px-2.5 sm:px-4 py-2 text-[12px] font-bold text-zinc-950 hover:brightness-110 active:scale-95 transition-all shadow-lg"
-            title="Panel de administración — usuario: J. Burga"
+            title="Panel de administración"
           >
             <ToolIcon name="ShieldCheck" size={14} />
             <span className="hidden sm:inline">Panel Admin</span>
