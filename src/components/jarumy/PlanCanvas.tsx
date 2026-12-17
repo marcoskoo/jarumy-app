@@ -973,6 +973,8 @@ export default function PlanCanvas() {
                       onMouseDown={(e) => {
                         e.stopPropagation()
                         useJarumy.getState().beginHistory()
+                        // escritura dentro de un evento, no durante el render
+                        // eslint-disable-next-line react-hooks/refs
                         gripRef.current = { elId: el.id, kind: gr.kind, idx: gr.idx }
                       }}
                     >
